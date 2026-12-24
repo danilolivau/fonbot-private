@@ -2,15 +2,12 @@ services:
   - type: web
     name: kav-ai
     runtime: docker
-    # a persistent disk needs a paid plan. If the server runs out of memory (Chrome + server), move up one plan.
-    plan: starter
+    # Free instance for a trial deployment. The local Chrome profile is ephemeral:
+    # cookies and browser sessions may be lost on restart, redeploy, or instance spin-down.
+    plan: free
     region: frankfurt
     dockerfilePath: ./Dockerfile
     healthCheckPath: /
-    disk:
-      name: chrome-data
-      mountPath: /data
-      sizeGB: 2
     envVars:
       - key: CHROME_PROFILE_DIR
         value: /data/chrome-profile
